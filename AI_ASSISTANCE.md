@@ -1,5 +1,9 @@
 # AI assistance disclosure
 
+## v2.2.4
+
+Codex refined the welcome panel, CSS motion, sidebar controls and tour positioning, extended Chromium navigation checks and captured the two welcome screenshots.
+
 ## v2.2.3
 
 - **Tool:** OpenCode (GPT-5.4 mini).

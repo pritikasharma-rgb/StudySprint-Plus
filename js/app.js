@@ -51,6 +51,9 @@
       if (link.hash === '#' + route) link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
     }
+    if (route === 'overview' && $('planner').dataset.tab !== route) {
+      document.querySelectorAll('#overview .fill').forEach(fill => fill.classList.add('grow'));
+    }
     $('planner').dataset.tab = route;
     T.onNavigate(page);
     $('toolkit-title').textContent = route === 'timetable' ? 'Weekly timetable' : 'Toolkit';
@@ -100,10 +103,41 @@
   window.addEventListener('storage',e=>{if(e.key==='studysprint.v1'||e.key===null){const result=S.read();if(!result.warning){state=result.data;E.clearUndo();render();}else toast(result.warning);}if(e.key==='studysprint.theme'||e.key===null)applyTheme(S.theme());});
   document.querySelector('.skip').addEventListener('click', event => {event.preventDefault(); $('main').focus();});
   const autoHide = $('auto-hide');
+  const sidebar = $('workspace-sidebar');
+  const reveal = $('sidebar-show');
+  function showSidebar(open) {
+    sidebar.classList.toggle('is-open', open);
+    reveal.setAttribute('aria-expanded', String(open));
+  }
+  reveal.onclick = () => {
+    const open = !sidebar.classList.contains('is-open');
+    showSidebar(open);
+    if (open) (sidebar.querySelector('[aria-current]') || sidebar.querySelector('.nav-link')).focus({preventScroll:true});
+  };
+  sidebar.addEventListener('click', event => {
+    if (event.target.closest('a')) showSidebar(false);
+  });
+  sidebar.addEventListener('pointerleave', () => sidebar.classList.remove('dismissed'));
+  document.addEventListener('pointerdown', event => {
+    if (!sidebar.contains(event.target) && !reveal.contains(event.target)) showSidebar(false);
+  });
+  document.addEventListener('focusin', event => {
+    if (!sidebar.contains(event.target) && event.target !== reveal) showSidebar(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !reveal.getClientRects().length || document.querySelector('dialog[open]')) return;
+    if (!sidebar.matches(':hover, :focus-within, .is-open')) return;
+    showSidebar(false);
+    if (sidebar.matches(':hover')) sidebar.classList.add('dismissed');
+    reveal.focus({preventScroll:true});
+  });
   function syncAutoHide() {
+    showSidebar(false);
+    sidebar.classList.remove('dismissed');
     const enabled = document.documentElement.classList.contains('auto-hide');
     autoHide.setAttribute('aria-pressed', String(enabled));
-    autoHide.title = enabled ? 'Keep sidebar visible' : 'Auto-hide sidebar';
+    autoHide.title = enabled ? 'Pin sidebar' : 'Unpin and auto-hide sidebar';
+    autoHide.setAttribute('aria-label', autoHide.title);
   }
   syncAutoHide();
   autoHide.onclick = () => {

@@ -1,17 +1,19 @@
-# StudySprint+ · v2.2.3
+# StudySprint+ · v2.2.4
 
 Plan a study day, focus on one topic and see what needs revision. StudySprint+ runs locally in your browser with seven themes, offline access and JSON backups.
 
 ## Try it in two minutes
 
-- **Explore CBSE Class 9 Sample Workspace** loads fictional lessons, tasks, exams and study records. Open **Today** to see the next task and compare study time with the weekly goal.
-- **Start Fresh** opens a skippable walkthrough without adding records. Press Escape to pause. **Help** lets you resume, replay or load the sample later. Loading samples replaces existing records after confirmation and a safety snapshot.
+- **Explore demo** loads fictional lessons, tasks, exams and study records. Open **Today** to see the next task and compare study time with the weekly goal.
+- **Start fresh** opens a skippable walkthrough without adding records. Press Escape to pause. **Help** lets you resume, replay or load the sample later. Loading samples replaces existing records after confirmation and a safety snapshot.
 
-![Today with the fictional Class 9 workspace](docs/v2.2.3-today.png)
+On desktop, use the menu button to switch between expanded and compact navigation. Unpin to auto-hide the sidebar. Move to the left edge or use the menu button to reveal it, and press Escape to dismiss it. Pin to return to the previous width.
+
+![Desktop welcome](docs/v2.2.4-desktop.png)
 
 | First launch | Planner calendar |
 | --- | --- |
-| ![First launch choices](docs/v2.2.3-welcome.png) | ![Class 9 tasks and exams](docs/v2.2.3-calendar.png) |
+| ![First launch choices](docs/v2.2.4-mobile.png) | ![Class 9 tasks and exams](docs/v2.2.3-calendar.png) |
 
 ## From a task to a review
 
@@ -28,7 +30,7 @@ Extract the ZIP, open the `StudySprint-Plus` folder in VS Code, and open a termi
 python -m http.server 8000
 ```
 
-On Windows, use `py -m http.server 8000` if `python` is not recognised. Open `http://localhost:8000`. Python only serves the static files during local development; it is not a backend. Node.js is not required to run the app. All CSS and icons are bundled. On first open, choose **Explore CBSE Class 9 sample** or **Start fresh**. You can also load the sample later from the empty state or Settings.
+On Windows, use `py -m http.server 8000` if `python` is not recognised. Open `http://localhost:8000`. Python only serves the static files during local development; it is not a backend. Node.js is not required to run the app. All CSS and icons are bundled. On first open, choose **Explore demo** or **Start fresh**. You can also load the sample later from the empty state or Settings.
 
 ### Install it as an app (PWA)
 
@@ -185,6 +187,6 @@ This starter and its test code were generated with ChatGPT, using HTML5, CSS3, v
 
 ## Tests and next steps
 
-Run `npm test` for the 53 Node unit tests. With a loopback server on port 8123 and test-only jsdom available, run `npm run test:ui` and `npm run test:data`. Then run `python tests/release_check.py` with Python Playwright and Chromium installed. The testing report records the v2.2.3 walkthrough fixture correction and native install skip. The Chromium suite serves successive worker versions locally to test both a rejected update and an accepted update. See [testing instructions and limitations](docs/TESTING.md).
+Run `npm test` for the 53 Node unit tests. With a loopback server on port 8123 and test-only jsdom available, run `npm run test:ui` and `npm run test:data`. Then run `python tests/release_check.py` with Python Playwright and Chromium installed. The testing report covers v2.2.4 sidebar and motion checks. The Chromium suite serves successive worker versions locally to test both a rejected update and an accepted update. See [testing instructions and limitations](docs/TESTING.md).
 
 **Competition note:** This is an AI-assisted starter, not a finished submission on your behalf. Read and follow the official Screening Round Guidelines & Rules of Participation, which take precedence over the uploaded summary. Use fictional data, understand and develop the code yourself, disclose tools, and keep genuine commit history. The guide asks for three links (public GitHub repository, live website, 2–3 minute explanation video) by 19 December 2026 at 11:59 PM IST. Verify the official deadline and eligibility before submission, and obtain parent/guardian permission as required. Do not include personal details in public code, screenshots, or videos. Do not change submitted material after the deadline if the official rules prohibit it.

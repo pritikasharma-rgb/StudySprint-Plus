@@ -1,4 +1,8 @@
-# StudySprint+ v2.2.3 verification
+# StudySprint+ v2.2.4 verification
+
+296 passed, zero failed, one skipped. Node passed 53, jsdom UI 47, jsdom data reliability 100 and Chromium 96. Headless Chromium did not expose the native install prompt. The local HTTP server logged three aborted connections during the browser run.
+
+Navigation checks cover persisted widths, edge reveal, pinning, Escape, keyboard focus, reduced motion, rapid route changes and mobile navigation. Separate Chromium checks verified mobile spotlight alignment after the welcome panel closes.
 
 ## v2.2.3 (15 December 2026)
 

@@ -1,5 +1,9 @@
 # StudySprint+ handover · 15 December 2026
 
+## v2.2.4 motion and workspace
+
+Auto-hide uses the existing browser preference and remembers the expanded or compact width. Keep the welcome panel out of layout immediately when a tour starts so the spotlight measures the correct target. Motion tokens live in css/navigation.css.
+
 ## v2.2.3 experience polish
 
 Start Fresh opens the skippable walkthrough. Sample loading uses the existing protected replacement path and dismisses the introduction only after saving. Help and empty session lists offer sample access. The Calendar tab places the month above the timeline. See [verification](TESTING.md) for the corrected deep-link fixture.

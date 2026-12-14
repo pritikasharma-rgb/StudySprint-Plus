@@ -55,7 +55,7 @@
     $('welcome-strip').querySelector('strong').textContent = unfinished ? 'Continue your walkthrough' : 'Welcome to StudySprint+';
     $('welcome-strip').querySelector('p').textContent = unfinished
       ? 'Pick up where you left off, or dismiss this introduction and resume from Help.'
-      : 'Explore fictional lessons and tasks, or start with your own work and a skippable tour.';
+      : 'Try fictional CBSE Class 9 records, or start fresh with an optional interactive tutorial.';
     $('tour-open').textContent = unfinished ? 'Resume walkthrough' : 'Take tour';
     for (const button of $('page-tours').children) {
       const status = records[button.dataset.guide]?.status;
@@ -114,11 +114,13 @@
   function queuePosition() { cancelAnimationFrame(frame); frame=requestAnimationFrame(position); }
   function draw() {
     unlock();
+    document.documentElement.classList.add('tour-active');
     $('welcome-strip').hidden = true;
     const steps = tracks[active.name];
     const [page, selector, title, copy, practice] = steps[active.step];
     route('#'+page);
     const found = document.querySelector(selector);
+    document.querySelector('.sidebar').classList.toggle('tour-reveal', !!found?.closest('.sidebar'));
     target = found?.getClientRects().length ? found : null;
     if (target && practice && 'value' in target) previousValue = target.value;
     $('tour-step').textContent = active.name+' walkthrough · '+(active.step+1)+' of '+steps.length;
@@ -146,6 +148,8 @@
     save(status);
     active = null;
     unlock();
+    document.querySelector('.sidebar').classList.remove('tour-reveal');
+    document.documentElement.classList.remove('tour-active');
     ring.hidden = true;
     dialog.open = false;
     route(origin);

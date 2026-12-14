@@ -116,9 +116,9 @@ def run():
         page.wait_for_timeout(300)
         check("service worker controls the page", page.evaluate("navigator.serviceWorker.controller !== null"))
         caches = page.evaluate("caches.keys()")
-        check("only the current versioned cache remains", all(c.startswith("studysprint-") for c in caches) and any("v2.2.3" in c for c in caches), ",".join(caches))
+        check("only the current versioned cache remains", all(c.startswith("studysprint-") for c in caches) and any("v2.2.4" in c for c in caches), ",".join(caches))
         cached = page.evaluate("""async () => {
-            const key = (await caches.keys()).find(k => k.includes('v2.2.3'));
+            const key = (await caches.keys()).find(k => k.includes('v2.2.4'));
             const cache = await caches.open(key);
             return Boolean(await cache.match('./js/theme-boot.js'));
         }""")

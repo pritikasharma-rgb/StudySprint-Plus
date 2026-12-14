@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.2.4 · Motion and workspace polish
+
+- Simplified the welcome banner and added keyboard dismissal and pinning to desktop auto-hide.
+- Unified transitions across navigation, study controls and dialogs. Reduced motion disables animations.
+
 ## v2.2.3 - Final experience polish (15 December 2026)
 
 - First-launch onboarding now offers two clear choices: **Explore CBSE Class 9 sample workspace** (fictional data) or **Start fresh**. The interactive tour remains skippable and available from Help/Settings.

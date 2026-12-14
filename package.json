@@ -1,6 +1,6 @@
 {
   "name": "studysprint-plus",
-  "version": "2.2.3",
+  "version": "2.2.4",
   "private": true,
   "description": "A local-first study dashboard: sessions, planner, revision, printable reports, backups and a student toolkit. Fully client-side.",
   "scripts": {
