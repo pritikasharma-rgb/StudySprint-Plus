@@ -29,6 +29,31 @@ def check_navigation(browser, base, check):
         page.reload()
         check("collapsed desktop navigation persists", page.locator("html.compact").count() == 1
               and page.locator(".nav a").first.get_attribute("aria-label") == "Today")
+        page.click("#auto-hide")
+        page.mouse.move(600, 400)
+        page.reload()
+        sidebar = page.locator(".sidebar")
+
+        def wait_for_sidebar(visible):
+            for _ in range(40):
+                box = sidebar.bounding_box()
+                if (box["x"] >= 0 if visible else box["x"] + box["width"] <= 9):
+                    return
+                page.wait_for_timeout(50)
+            raise AssertionError(f"Expected sidebar visible={visible}, got {box}")
+
+
+        wait_for_sidebar(False)
+        check("auto-hide persists in compact mode", page.get_attribute("#auto-hide", "aria-pressed") == "true")
+        page.mouse.move(2, 300)
+        wait_for_sidebar(True)
+        check("left edge reveals compact sidebar", sidebar.bounding_box()["width"] == 76)
+        page.mouse.move(600, 400)
+        wait_for_sidebar(False)
+        page.keyboard.press("Tab")
+        page.locator(".sidebar .brand").focus()
+        wait_for_sidebar(True)
+        check("keyboard focus reveals sidebar", page.locator(".brand:focus").count() == 1)
         page.set_viewport_size({"width":390, "height":844})
         nav = page.locator(".nav").bounding_box()
         check("mobile bottom navigation fits six labeled links", abs(nav["y"] + nav["height"] - 844) < 2

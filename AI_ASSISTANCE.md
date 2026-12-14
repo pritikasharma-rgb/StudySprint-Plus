@@ -111,3 +111,7 @@ The refresh request for this release arrived as a single large specification. An
 
 - Extended the existing plan engine/UI for conflict-free schedules (pure uildSchedule, backward-compatible plan validation) and added focused schedule tests/docs.
 - Human review still needed for real-browser timer/reminder interaction, mobile layout, and schedule edge cases around timezone/DST.
+
+## Desktop sidebar follow-up
+
+Codex added optional edge reveal, a browser-local preference, keyboard and reduced-motion support, and Chromium navigation checks at the student's request.

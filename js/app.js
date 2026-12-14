@@ -99,5 +99,24 @@
   window.addEventListener('focus',updateDate);setInterval(updateDate,60000);
   window.addEventListener('storage',e=>{if(e.key==='studysprint.v1'||e.key===null){const result=S.read();if(!result.warning){state=result.data;E.clearUndo();render();}else toast(result.warning);}if(e.key==='studysprint.theme'||e.key===null)applyTheme(S.theme());});
   document.querySelector('.skip').addEventListener('click', event => {event.preventDefault(); $('main').focus();});
+  const autoHide = $('auto-hide');
+  function syncAutoHide() {
+    const enabled = document.documentElement.classList.contains('auto-hide');
+    autoHide.setAttribute('aria-pressed', String(enabled));
+    autoHide.title = enabled ? 'Keep sidebar visible' : 'Auto-hide sidebar';
+  }
+  syncAutoHide();
+  autoHide.onclick = () => {
+    const enabled = document.documentElement.classList.toggle('auto-hide');
+    syncAutoHide();
+    try {
+      localStorage.setItem('studysprint.sidebar.autoHide', enabled ? '1' : '0');
+    } catch {
+      toast('Sidebar preference applies only until reload.');
+      return;
+    }
+    if (enabled) toast('Move to the left edge to show the sidebar.');
+  };
+
   const bridge={routeLinks,getState:()=>state,commit,replace,remove,toast,confirm,openSession,openGoal,attempt,setTheme,loadDemo,exportJson,protect};X.init(bridge);E.init(bridge);T.init(bridge);Bk.init(bridge);Rp.init(bridge);PW.init(bridge);window.StudyReminders?.init(bridge);applyTheme(S.theme());updateDate();render();navigate();window.StudyTour.init({navigate, legacySeen:state.layout.tourSeen, loadDemo});if(initial.warning)toast(initial.warning);
 })();

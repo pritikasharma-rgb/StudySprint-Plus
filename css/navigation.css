@@ -167,3 +167,28 @@ body:has(#section-tabs[data-section=planner]) #tool-tabs { display:none; }
   #planner[data-tab=calendar]:not([hidden]) { display:flex; flex-direction:column; }
   #planner[data-tab=calendar] .planner-schedule { order:1; margin-top:16px; }
 }
+
+#auto-hide { display:none; }
+@media screen and (min-width:801px) and (hover:hover) and (pointer:fine) {
+  #auto-hide { display:inline-flex; }
+  #auto-hide[aria-pressed=true] { color:var(--primary); background:var(--soft); border-color:currentColor; }
+  #auto-hide[aria-pressed=true] svg { transform:scaleX(-1); }
+  .auto-hide .shell { grid-template-columns:minmax(0,1fr); }
+  .auto-hide .sidebar {
+    position:fixed;
+    left:0;
+    width:212px;
+    z-index:10;
+    transform:translateX(calc(8px - 100%));
+    border-right:1px solid var(--line);
+  }
+  .auto-hide.compact .sidebar { width:76px; }
+  .auto-hide .sidebar:is(:hover,:has(:focus-visible)) {
+    transform:translateX(0);
+    box-shadow:8px 0 26px #0001;
+    transition-delay:0s;
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .auto-hide .sidebar { transition:transform .18s ease .32s; }
+  }
+}
