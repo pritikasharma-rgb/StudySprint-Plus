@@ -1,0 +1,16 @@
+/*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
+:root, :host {
+  --spacing: 0.25rem;
+}
+.flex {
+  display: flex;
+}
+.items-center {
+  align-items: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.gap-3 {
+  gap: calc(var(--spacing) * 3);
+}

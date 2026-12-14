@@ -1,0 +1,43 @@
+"""Navigation checks use the shipped shell and a fresh browser context."""
+def check_navigation(browser, base, check):
+    context = browser.new_context(viewport={"width": 1360, "height": 900})
+    try:
+        page = context.new_page()
+        page.goto(base + "index.html#reports")
+        page.click("#tour-skip")
+        primary = page.locator(".nav [data-nav]")
+        check("six primary destinations", primary.all_text_contents() == ["Today","Planner","Study","Revision","Progress","Toolkit"])
+        check("legacy report opens Progress", page.locator("#reports").is_visible()
+              and page.locator(".nav [aria-current]").inner_text() == "Progress")
+        page.click(".nav a[href='#planner']")
+        page.click("#section-tabs a[href='#calendar']")
+        page.locator("#calendar-grid").wait_for(state="visible")
+        check("calendar tab shows calendar and day details", page.locator("#calendar-grid").is_visible()
+              and page.locator("#day-detail").is_visible() and page.locator("#task-list").is_hidden())
+        page.click("#section-tabs a[href='#timetable']")
+        page.locator("#toolkit").wait_for(state="visible")
+        check("planner timetable uses existing toolkit editor", page.locator("#tool-add").inner_text() == "+ New class"
+              and page.locator("#tool-tabs").is_hidden())
+        page.go_back()
+        page.locator("#calendar-grid").wait_for(state="visible")
+        check("back restores calendar tab", page.locator("#calendar-grid").is_visible())
+        page.click("#compact-toggle")
+        page.reload()
+        check("collapsed desktop navigation persists", page.locator("html.compact").count() == 1
+              and page.locator(".nav a").first.get_attribute("aria-label") == "Today")
+        page.set_viewport_size({"width":390, "height":844})
+        nav = page.locator(".nav").bounding_box()
+        check("mobile bottom navigation fits six labeled links", abs(nav["y"] + nav["height"] - 844) < 2
+              and all(link.is_visible() for link in primary.locator("span").all())
+              and page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+        page.click(".nav a[href='#study']")
+        page.click("#section-tabs a[href='#focus']")
+        page.click("#zen-toggle")
+        page.locator(".zen #focus").wait_for(state="visible")
+        check("Zen mode hides both navigation levels", page.locator(".nav").is_hidden() and page.locator("#section-tabs").is_hidden())
+        page.keyboard.press("Escape")
+        page.click(".utility-nav a[href='#help']")
+        page.locator("#help").wait_for(state="visible")
+        check("Help is separately reachable", page.locator("#help").is_visible())
+    finally:
+        context.close()

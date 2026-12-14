@@ -1,0 +1,16 @@
+{
+  "name": "studysprint-plus",
+  "version": "2.2.1",
+  "private": true,
+  "description": "A local-first study dashboard: sessions, planner, revision, printable reports, backups and a student toolkit. Fully client-side.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:ui": "node tests/ui-smoke.js",
+    "test:data": "node tests/ui-data-smoke.js",
+    "build:css": "tailwindcss -i css/tailwind.input.css -o css/tailwind.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "4.1.10",
+    "@tailwindcss/cli": "4.1.10"
+  }
+}
