@@ -151,6 +151,17 @@ function logBlock(base,date,id) {
   entries[entries.length-1] = {...entries[entries.length-1],planLink:link};
   return {...base,entries,dailyPlan:{...plan,items:plan.items.map(x=>x.id===id?{...x,logged:true,done:true}:x)}};
 }
-function demo(){return [{id:'demo-ch-1',subject:'Mathematics',topic:'Integrals',status:'learning'},{id:'demo-ch-2',subject:'Physics',topic:'Electrostatics',status:'learning'},{id:'demo-ch-3',subject:'Physics',topic:'Current electricity',status:'unstarted'},{id:'demo-ch-4',subject:'Chemistry',topic:'Coordination compounds',status:'completed'},{id:'demo-ch-5',subject:'Chemistry',topic:'Amines',status:'unstarted'}];}
+function demo(){return [
+  {id:'demo-ch-1',subject:'Mathematics',topic:'Number System',status:'completed'},
+  {id:'demo-ch-2',subject:'Mathematics',topic:'Introduction to Polynomials',status:'learning'},
+  {id:'demo-ch-3',subject:'Mathematics',topic:'Linear Equations in Two Variables',status:'unstarted'},
+  {id:'demo-ch-4',subject:'Science',topic:'Cell',status:'learning'},
+  {id:'demo-ch-5',subject:'Science',topic:'Motion',status:'learning'},
+  {id:'demo-ch-6',subject:'Science',topic:'Structure of an Atom',status:'unstarted'},
+  {id:'demo-ch-7',subject:'Social Science',topic:'The French Revolution',status:'learning'},
+  {id:'demo-ch-8',subject:'Social Science',topic:'India - Size and Location',status:'completed'},
+  {id:'demo-ch-9',subject:'English',topic:'The Fun They Had (Beehive)',status:'completed'},
+  {id:'demo-ch-10',subject:'Hindi',topic:'दुख का अधिकार (क्षितिज)',status:'unstarted'}
+];}
 const api={themes,widgets,statuses,defaults,validate,chapter,uniqueChapters,layout,mastery,candidates,buildPlan,buildSchedule,moveBlock,logBlock,validatePlan,demo};if(node)module.exports=api;else root.StudyIntelligence=api;
 })(globalThis);

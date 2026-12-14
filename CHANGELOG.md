@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.2.3 - Final experience polish (15 December 2026)
+
+- First-launch onboarding now offers two clear choices: **Explore CBSE Class 9 sample workspace** (fictional data) or **Start fresh**. The interactive tour remains skippable and available from Help/Settings.
+- Sample workspace is discoverable from the empty state and still uses backup/confirmation before replacing existing records.
+- Calendar shows the month before the timeline. Help offers sample access, failed saves keep the welcome choices available and long reminder text wraps on phones. No new features, storage schema, algorithm, dependency, theme, or navigation changes.
+
+## v2.2.2 - CBSE Class 9 sample workspace (14 December 2026)
+
+- Replaced the demo workspace with a fictional CBSE Class 9 (2026-27 curriculum) sample: Mathematics, Science, Social Science, English and Hindi sessions, syllabus chapters, tasks, exams, flashcards, notes, formulas, mistakes, timetable and resources.
+- Demo dates are generated relative to the current local date so the sample stays current; the sample includes a neglected subject (3+ days), partial weekly-goal progress, overdue revisions, upcoming work and planner-ready candidates.
+- Sample loading remains optional and still goes through backup protection + confirmation before replacing existing records. No UI, storage schema, algorithm or dependency changes.
+
 ## v2.2.1 — Release candidate cleanup (13 December 2026)
 
 - Aligned the release version across `package.json`, the service worker cache, the footer and the Chromium harness (`v2.2.1`).

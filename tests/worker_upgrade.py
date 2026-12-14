@@ -54,6 +54,9 @@ def check_upgrade(browser, check):
           await sibling.put('/sibling/index.html', new Response('Other app'));
         }""")
         page.goto(origin + "/index.html")
+        if page.locator("#welcome-strip").is_visible():
+            page.locator("#welcome-fresh").click()
+        page.locator("#tour-skip").wait_for(state="visible", timeout=10000)
         page.click("#tour-skip")
         page.evaluate("""async () => {
           if (!navigator.serviceWorker.controller) await new Promise(resolve =>

@@ -1,4 +1,8 @@
-# StudySprint+ handover · 13 December 2026
+# StudySprint+ handover · 15 December 2026
+
+## v2.2.3 experience polish
+
+Start Fresh opens the skippable walkthrough. Sample loading uses the existing protected replacement path and dismisses the introduction only after saving. Help and empty session lists offer sample access. The Calendar tab places the month above the timeline. See [verification](TESTING.md) for the corrected deep-link fixture.
 
 ## v2.2.1 release candidate
 

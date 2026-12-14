@@ -1,5 +1,16 @@
 # AI assistance disclosure
 
+## v2.2.3
+
+- **Tool:** OpenCode (GPT-5.4 mini).
+- **Human direction:** add first-launch sample/fresh choice, keep tour skippable, make sample discoverable, improve small UI/readability issues, regenerate screenshots, run jsdom + regression, no commit/push/deploy.
+- **AI-assisted work:** onboarding welcome strip choices, tour init wiring, empty-state sample action, small CSS/mobile polish, test/harness updates for new onboarding, version/docs/screenshots refresh.
+- Codex refined sample loading, Help, mobile calendar and reminder styles, captured fictional browser screenshots and ran the regression suites. The walkthrough fixture correction and rerun are recorded in docs/TESTING.md.
+
+## v2.2.2 CBSE Class 9 sample workspace (OpenCode)
+
+An OpenCode coding agent (Big Pickle) replaced the fictional demo data with a CBSE Class 9 (2026-27) sample workspace: updated js/core.js, js/plus-core.js, js/intelligence.js and js/toolkit.js demo generators, adjusted sample-data tests to match the new deterministic sample, and updated version/docs. Chapter names were checked against the official CBSE curriculum 2026-27 PDFs (Mathematics, Science, Social Science, English, Hindi) downloaded from cbseacademic.nic.in. No UI, architecture, storage schema, algorithm or dependency changed. The student should verify the chapter names and sample content before submission.
+
 ## v2.2.1 release candidate (OpenCode)
 
 An OpenCode coding agent verified the frozen v2.2 feature set against the repository documentation, re-ran all four suites, reviewed navigation, onboarding, empty states, demo data, controls and release configuration, removed temporary development files, aligned the version, corrected one misleading reset message, refreshed the architecture map and regenerated the two current-version screenshots. It changed no application logic, storage schema, theme or dependency. The student should still review the copy change and the screenshot content, and must remain able to explain the calculations and schedules.

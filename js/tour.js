@@ -36,7 +36,7 @@
   const tracks = {Workspace:Object.values(groups).map(steps => steps[0]), ...groups};
   const key = 'studysprint.walkthrough.v1';
   const dialog = $('tour-dialog'), ring = $('tour-ring');
-  let records = {}, active = null, target = null, navigate, origin, opener, frame;
+  let records = {}, active = null, target = null, navigate, origin, opener, frame, deepLink = '';
   let disabled = [], previousValue, observer;
   const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 
@@ -50,6 +50,12 @@
     const unfinished = record && ['paused','active','skipped'].includes(record.status);
     $('tour-resume').hidden = !unfinished;
     $('welcome-strip').hidden = !!record && record.status !== 'paused' && record.status !== 'active';
+    $('tour-open').hidden = !unfinished;
+    $('welcome-fresh').hidden = unfinished;
+    $('welcome-strip').querySelector('strong').textContent = unfinished ? 'Continue your walkthrough' : 'Welcome to StudySprint+';
+    $('welcome-strip').querySelector('p').textContent = unfinished
+      ? 'Pick up where you left off, or dismiss this introduction and resume from Help.'
+      : 'Explore fictional lessons and tasks, or start with your own work and a skippable tour.';
     $('tour-open').textContent = unfinished ? 'Resume walkthrough' : 'Take tour';
     for (const button of $('page-tours').children) {
       const status = records[button.dataset.guide]?.status;
@@ -130,7 +136,8 @@
   }
   function start(name='Workspace', resume=false) {
     if (active) return;
-    origin = location.hash;
+    origin = (deepLink && name==='Workspace' && !records.Workspace && !resume) ? deepLink : location.hash;
+    deepLink = '';
     opener = document.activeElement;
     active = {name,step:resume ? records[name]?.step || 0 : 0};
     draw();
@@ -147,6 +154,7 @@
   }
   function init(options) {
     navigate = options.navigate;
+    const entryHash = location.hash;
     try {
       const raw = JSON.parse(localStorage.getItem(key) || '{}');
       for (const [name, steps] of Object.entries(tracks)) {
@@ -168,6 +176,8 @@
     document.querySelectorAll('[data-tour]').forEach(button => button.onclick = () => start());
     $('tour-open').onclick = $('tour-resume').onclick = () => start('Workspace', true);
     $('tour-dismiss').onclick = () => { active={name:'Workspace',step:records.Workspace?.step || 0}; save('skipped'); active=null; controls(); };
+    $('welcome-fresh').onclick = () => start();
+    $('welcome-sample').onclick = options.loadDemo;
     $('tour-pause').onclick = () => close('paused');
     $('tour-skip').onclick = () => close('skipped');
     $('tour-back').onclick = () => { active.step--; draw(); };
@@ -194,8 +204,9 @@
       window.visualViewport?.addEventListener(event, () => { if (active) queuePosition(); });
     }
     window.addEventListener('hashchange', () => { if (active) {origin=location.hash; close('paused');} });
+    deepLink = (!records.Workspace && entryHash && entryHash !== '#overview') ? entryHash : '';
     controls();
-    if (!records.Workspace) start();
+    if (!records.Workspace) route('#overview');
   }
   window.StudyTour = {init};
 })();

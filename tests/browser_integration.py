@@ -7,6 +7,9 @@ def check_schedule(browser, base, check):
     try:
         page = ctx.new_page()
         page.goto(base)
+        if page.locator("#welcome-strip").is_visible():
+            page.locator("#welcome-fresh").click()
+        page.locator("#tour-skip").wait_for(state="visible", timeout=10000)
         page.click("#tour-skip")
         page.evaluate("""() => {
           const s=StudyStorage.defaults(), date=StudyCore.today();

@@ -50,6 +50,10 @@ def run():
         page.on("console", lambda m: (console_errors if m.type == "error" else csp_violations).append(m.text) if (m.type == "error" or "Content Security Policy" in m.text) else None)
         page.on("pageerror", lambda e: console_errors.append(f"pageerror: {e}"))
         page.goto(BASE + "index.html", wait_until="load")
+        # first launch: onboarding may show choices or an auto tour
+        if page.locator("#welcome-strip").is_visible():
+            page.locator("#welcome-fresh").click()
+        page.locator("#tour-skip").wait_for(state="visible", timeout=10000)
         page.click("#tour-skip")
 
         # --- Boot, navigation, semantics ---
@@ -112,9 +116,9 @@ def run():
         page.wait_for_timeout(300)
         check("service worker controls the page", page.evaluate("navigator.serviceWorker.controller !== null"))
         caches = page.evaluate("caches.keys()")
-        check("only the current versioned cache remains", all(c.startswith("studysprint-") for c in caches) and any("v2.2.1" in c for c in caches), ",".join(caches))
+        check("only the current versioned cache remains", all(c.startswith("studysprint-") for c in caches) and any("v2.2.3" in c for c in caches), ",".join(caches))
         cached = page.evaluate("""async () => {
-            const key = (await caches.keys()).find(k => k.includes('v2.2.1'));
+            const key = (await caches.keys()).find(k => k.includes('v2.2.3'));
             const cache = await caches.open(key);
             return Boolean(await cache.match('./js/theme-boot.js'));
         }""")

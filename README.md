@@ -1,17 +1,24 @@
-# StudySprint+ · v2.2.1 — Release Candidate
+# StudySprint+ · v2.2.3
 
-In the daily schedule, change the start time of an unlocked study block or enable its ten-minute reminder. Task-linked blocks use the calendar task’s reminder settings. Lock a block to retain its time during rescheduling. Calendar exports use floating local times.
+Plan a study day, focus on one topic and see what needs revision. StudySprint+ runs locally in your browser with seven themes, offline access and JSON backups.
 
+## Try it in two minutes
 
-Today, Planner, Study, Revision, Progress and Toolkit group the existing features. Use the section links beneath the toolbar to switch views. Settings and Help are separate. Previous bookmarks and installed-app shortcuts continue to work.
+- **Explore CBSE Class 9 Sample Workspace** loads fictional lessons, tasks, exams and study records. Open **Today** to see the next task and compare study time with the weekly goal.
+- **Start Fresh** opens a skippable walkthrough without adding records. Press Escape to pause. **Help** lets you resume, replay or load the sample later. Loading samples replaces existing records after confirmation and a safety snapshot.
 
-A calm, local-first student study workspace, built as an AI-assisted learning starter for the Ignite AI Buildathon 2026 StudySprint problem. Use **fictional sample study data only**. No login, API key, backend, external tracking, or remote database is needed. The design preserves the original Sage & Ivory and Woodland themes from v0.1.
+![Today with the fictional Class 9 workspace](docs/v2.2.3-today.png)
 
-v2.0 adds an installable PWA with offline support, automatic backup snapshots with a restore history, a printable weekly/monthly academic report, and quota-aware saving — without changing the storage key, the seven themes or any v1.7 feature. v2.0.1 hardens the backup path, adds a Content Security Policy and security headers, and trims avoidable redraws.
+| First launch | Planner calendar |
+| --- | --- |
+| ![First launch choices](docs/v2.2.3-welcome.png) | ![Class 9 tasks and exams](docs/v2.2.3-calendar.png) |
 
-v2.0.2 keeps drafts and confirmations available when saving fails, protects preference-only workspaces before replacement, and activates an offline update only after its required shell is cached. v2.2.1 is a release-candidate cleanup: the version is aligned across the package, service worker, footer and harness, temporary development files are gone, one misleading reset message is corrected, and the architecture notes and screenshots are current. The feature set, storage schema, seven themes and documentation links are unchanged. See [the release checks](docs/TESTING.md).
+## From a task to a review
 
-![Today with fictional sample data](docs/v2.2-today-desktop.png)
+1. Open **Planner → Calendar** to check deadlines. Add a timed task and choose a reminder. Keep the app open for delivery.
+2. In **Today → Daily plan**, choose your available time and generate a schedule. Lock blocks you want to keep when rescheduling.
+3. Start **Focus** from a block. Log the completed session and rate your confidence to set the next review date in **Revision**.
+4. Check **Progress** for subject totals and trends. **Toolkit** keeps your timetable, notes and formulas together.
 
 ## Start the website
 
@@ -21,7 +28,7 @@ Extract the ZIP, open the `StudySprint-Plus` folder in VS Code, and open a termi
 python -m http.server 8000
 ```
 
-On Windows, use `py -m http.server 8000` if `python` is not recognised. Open `http://localhost:8000`. Python only serves the static files during local development; it is not a backend. Node.js is not required to run the app. All CSS and icons are bundled. Click **Load sample data** to explore the app. The workspace starts empty on purpose.
+On Windows, use `py -m http.server 8000` if `python` is not recognised. Open `http://localhost:8000`. Python only serves the static files during local development; it is not a backend. Node.js is not required to run the app. All CSS and icons are bundled. On first open, choose **Explore CBSE Class 9 sample** or **Start fresh**. You can also load the sample later from the empty state or Settings.
 
 ### Install it as an app (PWA)
 
@@ -59,7 +66,7 @@ The app has seven matching themes, responsive layouts, native dialogs, keyboard 
 - **Five snapshots, bounded by size.** Retention is five. A 1.2 MB budget drops the oldest snapshots first, and a quota error retries after evicting the oldest rather than failing immediately. Existing snapshots and the workspace key are unchanged.
 - **Content Security Policy.** `script-src 'self'`, no `unsafe-inline` or `unsafe-eval`; the one inline theme bootstrap moved to `js/theme-boot.js`. The CSP is enforced both by a `<meta>` tag (works locally and on any static host) and by `vercel.json` headers. `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options` and `frame-ancestors 'none'` are also sent.
 - **Less wasted rendering.** Backup history only renders while Settings is visible; the focus-timer tick exits immediately unless a timer is running and re-syncs on tab return.
-- **Tests.** 36 unit tests, plus 47 jsdom UI checks and 19 data-reliability checks, including a mocked `QuotaExceededError` that proves a destructive action is blocked when its backup cannot be saved.
+- **Tests.** Node unit tests and jsdom UI and data-reliability checks, including a mocked `QuotaExceededError` that proves a destructive action is blocked when its backup cannot be saved.
 
 ## v2.0: Production Release
 
@@ -81,7 +88,7 @@ The app has seven matching themes, responsive layouts, native dialogs, keyboard 
 - Forms retain native browser controls for keyboard and mobile accessibility; no custom date-picker dependency. Updated spacing, input styling and desktop sidebar scrolling.
 - New modules: `js/toolkit-core.js`, `js/toolkit.js`, `css/toolkit.css`, `tests/toolkit.test.js`. All records share the existing LocalStorage key. Backups include toolkit records and older backups migrate with an empty toolkit.
 
-![Student toolkit with fictional records](docs/toolkit.png)
+![Student toolkit with fictional records](docs/v2.2.3-toolkit.png)
 
 ## v1.5: Experience & Intelligence
 
@@ -119,7 +126,7 @@ New source modules: `js/intelligence.js` (pure rules, validation and tests), `js
 
 ### Known sample values for verification
 
-On the default 10-hour target, click **Load sample data**. Expected: 560 minutes (9h 20m), 8 weekly sessions, 9 total sessions, 7 active days, Physics weakest (2/5), 40 minutes remaining (93% rounded), 4 tasks (one complete), 2 exams, 3 flashcards and 5 syllabus chapters. Exams and sample entries use relative local dates. Demo loading replaces the current workspace after confirmation; it preserves the chosen goal and theme.
+On the default 10-hour target, click **Load sample data**. The demo is a fictional CBSE Class 9 workspace (2026–27 syllabus names) with dates relative to the current local day. Expected: 480 minutes (8h) in the last 7 days, 9 weekly sessions, 10 total sessions, 7 active days, Hindi weakest/neglected (2/5, last studied 10 days ago), 120 minutes remaining (80%), 6 tasks (one complete), 3 exams, 4 flashcards, 10 syllabus chapters, and toolkit records (notes, formulas, mistakes, resources, timetable, subjects). Demo loading replaces the current workspace after confirmation and preserves the chosen goal and theme.
 
 ## Project structure
 
@@ -178,6 +185,6 @@ This starter and its test code were generated with ChatGPT, using HTML5, CSS3, v
 
 ## Tests and next steps
 
-Run `npm test` for the 53 Node unit tests. With a loopback server on port 8123 and test-only jsdom available, run `npm run test:ui` and `npm run test:data`. Then run `python tests/release_check.py` with Python Playwright and Chromium installed. The v2.2.1 results were 53 unit, 47 UI, 100 data-reliability and 86 Chromium checks passed, with the native install prompt skipped. The Chromium suite serves successive worker versions locally to test both a rejected update and an accepted update. See [testing instructions and limitations](docs/TESTING.md).
+Run `npm test` for the 53 Node unit tests. With a loopback server on port 8123 and test-only jsdom available, run `npm run test:ui` and `npm run test:data`. Then run `python tests/release_check.py` with Python Playwright and Chromium installed. The testing report records the v2.2.3 walkthrough fixture correction and native install skip. The Chromium suite serves successive worker versions locally to test both a rejected update and an accepted update. See [testing instructions and limitations](docs/TESTING.md).
 
 **Competition note:** This is an AI-assisted starter, not a finished submission on your behalf. Read and follow the official Screening Round Guidelines & Rules of Participation, which take precedence over the uploaded summary. Use fictional data, understand and develop the code yourself, disclose tools, and keep genuine commit history. The guide asks for three links (public GitHub repository, live website, 2–3 minute explanation video) by 19 December 2026 at 11:59 PM IST. Verify the official deadline and eligibility before submission, and obtain parent/guardian permission as required. Do not include personal details in public code, screenshots, or videos. Do not change submitted material after the deadline if the official rules prohibit it.

@@ -44,7 +44,18 @@
     const q=tidy(search).toLowerCase();return sorted(entries.filter(e=>(!subject||subjectKey(e.subject)===subject)&&(!from||e.date>=from)&&(!to||e.date<=to)&&(!q||`${e.subject} ${e.topic}`.toLowerCase().includes(q))));
   }
   function duration(minutes) {const h=Math.floor(minutes/60),m=minutes%60;return h?`${h}h${m?` ${m}m`:''}`:`${m}m`;}
-  function sampleEntries(now=today()) {return [[0,'Mathematics','Definite integrals',80,4],[0,'Chemistry','Coordination compounds',45,3],[1,'Mathematics','Matrices',75,5],[2,'English','Reading comprehension',50,4],[3,'Physics','Electrostatics',60,2],[4,'Chemistry','Chemical kinetics',90,3],[5,'Mathematics','Vectors',100,4],[6,'English','Writing practice',60,4],[9,'Physics','Current electricity',45,2]].map(([ago,subject,topic,minutes,confidence],i)=>({id:`sample-${now}-${i}`,createdAt:Date.now()-i,date:shift(now,-ago),subject,topic,minutes,confidence}));}
+  function sampleEntries(now=today()) {return [
+    [0,'Mathematics','Polynomials - factorisation practice',60,3],
+    [0,'Science','Cell - structure and organelles',45,2],
+    [1,'English','The Fun They Had - reading and questions',50,4],
+    [1,'Social Science','India - Size and Location - map work',35,3],
+    [2,'Mathematics','Number System - irrational numbers',70,4],
+    [3,'Science','Motion - numericals',55,3],
+    [4,'Social Science','The French Revolution - causes',60,3],
+    [5,'Mathematics','Linear Equations in Two Variables - graphs',65,3],
+    [6,'English','The Road Not Taken - poem',40,4],
+    [10,'Hindi','दुख का अधिकार - पाठ पठन',45,2]
+  ].map(([ago,subject,topic,minutes,confidence],i)=>({id:`sample-${now}-${i}`,createdAt:Date.now()-i,date:shift(now,-ago),subject,topic,minutes,confidence}));}
   const api={dateKey,validDate,shift,dayGap,today,tidy,subjectKey,validateSession,validateGoal,sorted,groups,summary,filterEntries,duration,sampleEntries};
   if(typeof module!=='undefined'&&module.exports) module.exports=api; else root.StudyCore=api;
 })(globalThis);

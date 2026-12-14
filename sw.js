@@ -1,5 +1,5 @@
 /* Versioned app-shell cache. Bump VERSION when shipping; old caches are removed on activate. */
-const VERSION = 'v2.2.1';
+const VERSION = 'v2.2.3';
 const PREFIX = `studysprint-shell:${self.registration.scope}:`;
 const CACHE = PREFIX + VERSION;
 const SHELL = [

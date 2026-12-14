@@ -123,7 +123,7 @@ const check = (label, ok, detail = '') => { if (!ok) problems.push(`FAIL ${label
   const entries = window.StudyStorage.read().data.entries;
   const dates = entries.map(e => e.date);
   check('history is newest first', dates.every((d, i) => i === 0 || dates[i - 1] >= d));
-  check('demo uses fictional subjects only', entries.every(e => ['Mathematics', 'Physics', 'Chemistry', 'English'].includes(e.subject)));
+  check('demo uses fictional subjects only', entries.every(e => ['Mathematics', 'Science', 'Social Science', 'English', 'Hindi'].includes(e.subject)));
 
   // Command palette opens and filters.
   $(dom, 'command-open').click();

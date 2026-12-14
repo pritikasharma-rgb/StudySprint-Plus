@@ -1,4 +1,23 @@
-# StudySprint+ v2.2.1 verification · 13 December 2026
+# StudySprint+ v2.2.3 verification
+
+## v2.2.3 (15 December 2026)
+
+- **Scope.** First-launch onboarding polish (sample/fresh choice), sample discoverability, small readability/empty-state tweaks. No new features, storage schema, algorithm, dependency, theme, or navigation changes.
+- **Unit tests.** `npm test` - 53 passed, 0 failed.
+- **UI smoke (jsdom).** `npm run test:ui` - passed.
+- **Data reliability (jsdom).** `npm run test:data` - 100 passed, 0 failed.
+- Chromium passed 88 checks, failed one deep-link assertion and skipped native installation in headless mode. The new failed-save test reloaded Today before the deep-link test. Restoring the original Reports entry URL in the fixture yielded 30/30 walkthrough checks on targeted rerun. No application change followed the full run.
+- Across suites, 289 distinct checks passed after correction, including 47 jsdom UI checks. The full suite ran once.
+
+## v2.2.2 (14 December 2026)
+
+- **Scope.** Demo/sample data replaced with a fictional CBSE Class 9 (2026-27) workspace; no UI, storage schema, algorithm or dependency changes.
+- **Unit tests.** `npm test` - 53 passed, 0 failed.
+- **UI/data smoke (jsdom).** Skipped in this environment (jsdom not installed).
+- **Chromium release harness.** `python tests/release_check.py http://127.0.0.1:8123/` - 86 passed, 0 failed, 1 skipped (native install prompt).
+- **Stale harness fixed.** `tests/release_check.py` version expectation updated from v2.2.1 to v2.2.2 (cache-name assertions).
+
+## v2.2.1 verification (13 December 2026)
 
 | Suite | Passed | Failed | Skipped |
 |---|---:|---:|---:|

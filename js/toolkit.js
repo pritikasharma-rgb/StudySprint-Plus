@@ -37,12 +37,24 @@ function setZen(v){zen=v;document.documentElement.classList.toggle('zen',zen);$(
 function onNavigate(page){if(page!=='focus'&&zen)setZen(false);}
 function addMarks(){const div=document.createElement('div');div.className='marks-row';div.innerHTML='<label>Subject<input maxlength="40" list="subject-suggestions" placeholder="Optional"></label><label>Marks earned<input type="number" name="earned" min="0" step="any" required></label><label>Maximum<input type="number" name="max" min="0.01" step="any" value="100" required></label><button type="button" class="icon-button" data-marks-remove aria-label="Remove row">×</button>';$('marks-rows').append(div);}
 function demo(){return {toolRecords:[
- {kind:'note',title:'Integration essentials',subject:'Mathematics',body:'## Key idea\nAntiderivatives reverse differentiation.\n- Check the result by differentiating.\n- Include the constant for indefinite integrals.'},
- {kind:'formula',title:'Electric field',subject:'Physics',body:'E = F / q\nUnit: N/C'},
- {kind:'mistake',title:'Forgot the integration constant',subject:'Mathematics',body:'Correction: add + C for indefinite integrals.'},
- {kind:'resource',title:'OpenStax textbooks',subject:'Physics',body:'Open educational resources.',url:'https://openstax.org/subjects/science'},
- {kind:'timetable',title:'Practice session',subject:'Chemistry',body:'Fictional class.',day:'Monday',start:'10:00',end:'10:45'},
- {kind:'subject',title:'Computer Science',subject:'Computer Science',body:'Sample subject.'}
+ {kind:'note',title:'Polynomials - key ideas',subject:'Mathematics',body:'## Key ideas\n- Degree = highest power of the variable.\n- Zero of p(x) is a value where p(x)=0.\n- Factor theorem: (x-a) is a factor if p(a)=0.'},
+ {kind:'note',title:'Cell - quick notes',subject:'Science',body:'## Cell\n- Cell membrane is selectively permeable.\n- Nucleus controls cell activities.\n- Mitochondria: site of cellular respiration.'},
+ {kind:'formula',title:'Algebraic identities',subject:'Mathematics',body:'(a+b)² = a² + 2ab + b²\n(a-b)² = a² - 2ab + b²\na² - b² = (a+b)(a-b)'},
+ {kind:'formula',title:'Motion formulas',subject:'Science',body:'v = u + at\ns = ut + ½at²\nv² = u² + 2as'},
+ {kind:'mistake',title:'Sign error in factorisation',subject:'Mathematics',body:'While expanding (a-b)², I wrote a² - 2ab - b². Correct: a² - 2ab + b².'},
+ {kind:'mistake',title:'Confused speed and velocity',subject:'Science',body:'Speed is scalar (no direction). Velocity is displacement per unit time and has direction.'},
+ {kind:'resource',title:'NCERT Science Class 9 textbook',subject:'Science',body:'Official NCERT textbook (reference).',url:'https://ncert.nic.in/textbook.php?iesc1=0-12'},
+ {kind:'resource',title:'NCERT Mathematics Class 9 textbook',subject:'Mathematics',body:'Official NCERT textbook (reference).',url:'https://ncert.nic.in/textbook.php?iemh1=0-12'},
+ {kind:'timetable',title:'Mathematics practice',subject:'Mathematics',body:'Self-study slot.',day:'Monday',start:'16:00',end:'17:00'},
+ {kind:'timetable',title:'Science revision',subject:'Science',body:'Self-study slot.',day:'Tuesday',start:'16:00',end:'16:45'},
+ {kind:'timetable',title:'Social Science reading',subject:'Social Science',body:'Self-study slot.',day:'Wednesday',start:'17:00',end:'17:45'},
+ {kind:'timetable',title:'English reading',subject:'English',body:'Self-study slot.',day:'Thursday',start:'16:00',end:'16:40'},
+ {kind:'timetable',title:'Hindi practice',subject:'Hindi',body:'Self-study slot.',day:'Friday',start:'16:00',end:'16:30'},
+ {kind:'subject',title:'Mathematics',subject:'Mathematics',body:'CBSE Class 9 subject.'},
+ {kind:'subject',title:'Science',subject:'Science',body:'CBSE Class 9 subject.'},
+ {kind:'subject',title:'Social Science',subject:'Social Science',body:'CBSE Class 9 subject.'},
+ {kind:'subject',title:'English',subject:'English',body:'CBSE Class 9 subject.'},
+ {kind:'subject',title:'Hindi',subject:'Hindi',body:'CBSE Class 9 subject.'}
  ].map((r,i)=>({...K.record(r),id:'demo-tool-'+i,updatedAt:Date.now()-i}))};}
 function init(bridge){api=bridge;addMarks();addMarks();$('tool-add').onclick=()=>open();$('tool-search').oninput=()=>draw(state());$('tool-filter').onchange=()=>draw(state());$('zen-toggle').onclick=()=>setZen(!zen);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&zen&&!document.querySelector('dialog[open]'))setZen(false);});$('marks-add').onclick=()=>addMarks();$('marks-form').onsubmit=e=>{e.preventDefault();try{const rows=[...$('marks-rows').children].map(row=>({earned:row.querySelector('[name=earned]').value,max:row.querySelector('[name=max]').value})),m=K.marks(rows);$('marks-result').textContent=`${m.earned} / ${m.max} · ${m.percent.toFixed(2)}%`;}catch(err){$('marks-result').textContent=err.message;}};
  $('tool-form').onsubmit=e=>{e.preventDefault();try{const raw=Object.fromEntries(new FormData(e.target)),s=state();if(raw.kind!=='subject')raw.subject=K.canonical(s,raw.subject);const x={...K.record(raw),id:editing||P.id(),updatedAt:Date.now()};const next={...s,toolRecords:editing?s.toolRecords.map(r=>r.id===editing?x:r):[...s.toolRecords,x]};K.validate(next);api.commit(next);selected=x.id;draw(state());$('tool-dialog').close();api.toast('Record saved.');}catch(err){$('tool-error').textContent=err.message;}};

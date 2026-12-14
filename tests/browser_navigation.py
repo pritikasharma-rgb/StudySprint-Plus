@@ -4,7 +4,11 @@ def check_navigation(browser, base, check):
     try:
         page = context.new_page()
         page.goto(base + "index.html#reports")
+        if page.locator("#welcome-strip").is_visible():
+            page.locator("#welcome-fresh").click()
+        page.locator("#tour-skip").wait_for(state="visible", timeout=10000)
         page.click("#tour-skip")
+        page.goto(base + "index.html#reports")
         primary = page.locator(".nav [data-nav]")
         check("six primary destinations", primary.all_text_contents() == ["Today","Planner","Study","Revision","Progress","Toolkit"])
         check("legacy report opens Progress", page.locator("#reports").is_visible()

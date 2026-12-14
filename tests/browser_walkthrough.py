@@ -6,9 +6,23 @@ def check_walkthrough(browser, base, check, screenshots=False):
         page.goto(base + "index.html#reports")
         dialog = page.locator("#tour-dialog")
         raw = lambda: page.evaluate("localStorage.getItem('studysprint.v1')")
-        check("first launch opens welcome at Today", dialog.is_visible() and page.url.endswith("#overview"))
+        check("first launch opens welcome at Today", page.locator("#welcome-strip").is_visible() and page.url.endswith("#overview"))
         if screenshots:
             page.screenshot(path="docs/v2.1-b-desktop.png")
+        page.evaluate("""() => {
+          const write = Storage.prototype.setItem;
+          Storage.prototype.setItem = function(key, value) {
+            if (key === 'studysprint.v1') throw new DOMException('Full', 'QuotaExceededError');
+            return write.call(this, key, value);
+          };
+        }""")
+        page.click("#welcome-sample")
+        check("failed sample save keeps both choices available", raw() is None and
+              page.is_visible("#welcome-sample") and page.is_visible("#welcome-fresh"))
+        page.goto(base + "index.html#reports")
+        page.reload()
+        page.click("#welcome-fresh")
+        check("Start fresh opens the tutorial", dialog.is_visible() and page.url.endswith("#overview"))
         page.click("#tour-next")
         month = page.locator("#calendar-label").inner_text()
         page.click("#cal-next")
@@ -74,5 +88,12 @@ def check_walkthrough(browser, base, check, screenshots=False):
         page.click("#help [data-tour]")
         page.click("#tour-next"); page.click("#tour-skip")
         check("existing workspace survives replay byte-for-byte", raw() == before)
+        sample = browser.new_page(viewport={"width":390,"height":844})
+        sample.goto(base)
+        sample.click("#welcome-sample")
+        sample.reload()
+        check("Class 9 sample persists and welcome closes", sample.is_hidden("#welcome-strip")
+              and sample.evaluate("StudyStorage.read().data.tasks.some(t => t.title.includes('Polynomials'))"))
+        sample.context.close()
     finally:
         context.close()

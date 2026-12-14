@@ -141,3 +141,29 @@ body:has(#section-tabs[data-section=planner]) #tool-tabs { display:none; }
 @media screen and (max-width:800px) {
   .daily-hero { align-items:flex-start; }
 }
+
+@media screen {
+  .welcome-strip { position:relative; flex-wrap:wrap; padding:18px 46px 18px 18px; gap:14px; }
+  .welcome-strip strong { font-size:1.1rem; }
+  .welcome-strip p { font-size:.875rem; line-height:1.5; margin-top:4px; }
+  .welcome-actions { flex-wrap:wrap; justify-content:flex-start; }
+  .welcome-actions .btn { min-height:44px; height:auto; white-space:normal; line-height:1.4; }
+  #tour-dismiss { position:absolute; right:4px; top:4px; width:40px; height:40px; font-size:20px; }
+  .calendar-grid .calendar-day { font-size:.9rem; }
+  .calendar-grid .out-month:not([aria-pressed=true]) { opacity:.85; }
+  .reminder-popups { max-height:60dvh; overflow-y:auto; overscroll-behavior:contain; }
+  .reminder-popup-copy { overflow-wrap:anywhere; }
+  .reminder-popup-copy p { font-size:.875rem; line-height:1.45; }
+}
+@media screen and (max-width:640px) {
+  .welcome-strip { padding:16px; }
+  .welcome-strip strong { display:block; padding-right:30px; }
+  .welcome-actions, .welcome-actions .btn { width:100%; }
+  .reminder-popup .small-actions, .empty .small-actions { flex-wrap:wrap; }
+  .reminder-popup button, .empty .text-button { min-height:44px; }
+}
+
+@media screen {
+  #planner[data-tab=calendar]:not([hidden]) { display:flex; flex-direction:column; }
+  #planner[data-tab=calendar] .planner-schedule { order:1; margin-top:16px; }
+}
